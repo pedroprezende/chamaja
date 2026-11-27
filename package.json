@@ -8,6 +8,7 @@
     "dev:server": "cross-env NODE_ENV=development tsx watch server/_core/index.ts",
     "dev:metro": "pnpm --filter pwa dev",
     "dev:site": "pnpm --filter xamaja-site dev",
+    "dev:admin": "pnpm --filter admin dev",
     "dev:tunnel": "pnpm --filter pwa dev:tunnel",
     "build": "node scripts/prebuild-web.js && pnpm --filter xamaja-site build && pnpm --filter pwa build && esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
     "start": "cross-env NODE_ENV=production node dist/index.js",
@@ -111,7 +112,6 @@
     "overrides": {
       "react": "19.1.0",
       "react-dom": "19.1.0",
-      "undici": ">=6.27.0",
       "tar": ">=7.4.3",
       "minimatch": ">=9.0.5",
       "@isaacs/brace-expansion": ">=4.0.0"

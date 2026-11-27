@@ -2147,7 +2147,7 @@ async function startServer() {
   // Fallback para rotas SPA do aplicativo Expo Web
   app.get("/app*", (req, res) => {
     res.sendFile(path.join(webDistPath, "index.html"), (err) => {
-      if (err) {
+      if (err && !res.headersSent) {
         res
           .status(404)
           .send(
@@ -2169,11 +2169,29 @@ async function startServer() {
       return res.status(404).send("Not found");
     }
     res.sendFile(path.join(publicPath, "index.html"), (err) => {
-      if (err) {
+      if (err && !res.headersSent) {
         res.status(404).send("Website assets not found.");
       }
     });
   });
+
+  // Middleware global de tratamento de erros
+  app.use(
+    (
+      err: any,
+      req: express.Request,
+      res: express.Response,
+      next: express.NextFunction,
+    ) => {
+      if (res.headersSent) {
+        return next(err);
+      }
+      console.error("[Express Server Error]:", err);
+      res
+        .status(err.status || 500)
+        .send(err.message || "Internal Server Error");
+    },
+  );
 
   const PORT = 3000;
   const serverInstance = app.listen(PORT, "0.0.0.0", () => {

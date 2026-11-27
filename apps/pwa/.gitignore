@@ -4,3 +4,11 @@
 
 expo-env.d.ts
 # @end expo-cli
+
+# Credentials and secrets
+credentials.json
+*.jks
+*.pem
+@pedrorezende33__*
+*.aab
+*.apk

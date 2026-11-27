@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Expo and build outputs
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native folders
+/ios
+/android
+.kotlin/
+
+# Temporary and development files
+*.orig.*
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.cache/
+logs/
+*.log
+
+# Secrets and local credentials
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+credentials.json
+.env
+.env*.local
+
+# Tests
+__tests__/
+
